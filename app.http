@@ -1,0 +1,75 @@
+###REGISTER PATIENT
+POST http://localhost:5000/register/
+Content-Type: application/json
+
+{
+  "name": "Test Patient",
+  "email": "patient@test.com",
+  "password": "test123"
+}
+
+###API LOGIN PATIENT
+POST http://localhost:5000/login/
+Content-Type: application/json
+
+{
+  "email": "patient@test.com",
+  "password": "test123"
+}
+
+###API LOGIN DENTIST
+POST http://localhost:5000/login/
+Content-Type: application/json
+
+{
+   "email": "brown@mail.com", 
+   "password": "doc123"
+}
+
+###API3 GET DENTISTS LIST
+GET http://localhost:5000/dentists/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBhdGllbnRAdGVzdC5jb20iLCJ1c2VySWQiOjIsInJvbGUiOiJwYXRpZW50IiwiaWF0IjoxNzY3NTA0MTMyfQ.PJz4SnnmzfC_SxkhodpxnM5FUpmZv0AT2VbfJHSjv9M
+
+###API4 POST patient checkuprequest
+POST http://localhost:5000/patient/checkuprequest/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBhdGllbnRAdGVzdC5jb20iLCJ1c2VySWQiOjIsInJvbGUiOiJwYXRpZW50IiwiaWF0IjoxNzY3NTA0MTMyfQ.PJz4SnnmzfC_SxkhodpxnM5FUpmZv0AT2VbfJHSjv9M
+Content-Type: application/json
+
+{
+  "dentist_id": 1,
+  "issue": "Having a pain jaw"
+}
+
+###API5 patient checkupreport
+GET http://localhost:5000/patient/checkupreport/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBhdGllbnRAdGVzdC5jb20iLCJ1c2VySWQiOjIsInJvbGUiOiJwYXRpZW50IiwiaWF0IjoxNzY3NTA0MTMyfQ.PJz4SnnmzfC_SxkhodpxnM5FUpmZv0AT2VbfJHSjv9M
+
+###API6 dentist checkuprequests
+GET http://localhost:5000/dentist/checkuprequests/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJyb3duQG1haWwuY29tIiwidXNlcklkIjoyLCJyb2xlIjoiZGVudGlzdCIsImlhdCI6MTc2NzUyMTQwMX0.ofkP9FcAIBN4Ej8YViBkWiopJ2zN19Tki1Gk7ge8jwo
+
+###API7 dentist checkupreport
+POST http://localhost:5000/dentist/checkupreport/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJyb3duQG1haWwuY29tIiwidXNlcklkIjoyLCJyb2xlIjoiZGVudGlzdCIsImlhdCI6MTc2NzUyMTQwMX0.ofkP9FcAIBN4Ej8YViBkWiopJ2zN19Tki1Gk7ge8jwo
+Content-Type: application/json 
+
+{
+  "request_id": 2,
+  "note": "Prescribed a floss and anti fungals"
+}
+
+# ###API8 dentist checkupimages :reportId 
+# POST http://localhost:5000/dentist/checkupimages/1/
+# Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImJyb3duQG1haWwuY29tIiwidXNlcklkIjoyLCJyb2xlIjoiZGVudGlzdCIsImlhdCI6MTc2NzUyMTQwMX0.ofkP9FcAIBN4Ej8YViBkWiopJ2zN19Tki1Gk7ge8jwo
+# Content-Type: multipart/form-data; boundary=boundary
+
+# --boundary
+# Content-Disposition: form-data; name="image"; filename="tooth.jpg"
+# Content-Type: image/jpeg
+
+# < ./tooth.jpg
+# --boundary--
+
+###API9 patient checkupimages reportId
+GET http://localhost:5000/patient/checkupimages/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InBhdGllbnRAdGVzdC5jb20iLCJ1c2VySWQiOjIsInJvbGUiOiJwYXRpZW50IiwiaWF0IjoxNzY3NTI0ODU5fQ.bcPkSaI-J1Gzcp44CixQ_25UBL-Oy0QpbeyignpdvAY
